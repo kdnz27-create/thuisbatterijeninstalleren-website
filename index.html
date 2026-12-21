@@ -109,6 +109,11 @@ legend{font-weight:500;font-size:15px;margin-bottom:8px}
 .chips label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
 .chips input{width:18px;height:18px;min-height:0;accent-color:var(--btn)}
 .small{font-size:14px;color:var(--mute);margin:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.thumbs:empty{display:none}
+.thumbs div{position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:50%;border:0;background:#1d1f22cc;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.thumbs small{align-self:center;font-size:14px;color:var(--mute)}
 #ok{display:none;background:var(--btn);color:#fff;border-radius:8px;padding:13px 16px;font-weight:500}
 footer{background:var(--dark);color:#cfd4da;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:28px}
@@ -253,7 +258,7 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
     <legend>Waar kunnen we je mee helpen?</legend>
     <div class="chips" id="want"></div>
    </fieldset>
-   <label for="foto">Foto's van je meterkast en omvormer (je kunt meerdere foto's tegelijk kiezen)<input id="foto" name="attachment" type="file" accept="image/*" multiple></label>
+   <div><label for="foto">Foto's van je meterkast en omvormer (je kunt er meerdere kiezen, tot 10)<input id="foto" type="file" accept="image/*" multiple></label><div class="thumbs" id="thumbs"></div></div>
    <label for="msg">Toelichting<textarea id="msg" name="Toelichting" rows="4" placeholder="Bijvoorbeeld: hoeveel zonnepanelen je hebt, je jaarverbruik en waar de batterij zou kunnen staan"></textarea></label>
    <button class="btn" type="submit" style="justify-self:start">Verstuur aanvraag</button>
    <div id="ok" role="status"></div>
@@ -321,28 +326,27 @@ $('faq').innerHTML=[
 ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 $('want').innerHTML=['Advies','Batterij kopen en laten installeren','Eigen batterij laten installeren'].map((o,i)=>`<label for="w${i}"><input type="checkbox" id="w${i}" value="${o}"${i==1?' checked':''}>${o}</label>`).join('');
 if(location.protocol.startsWith('http')&&!/claude|localhost|127\./.test(location.hostname))$('next').value=location.origin+'/bedankt.html';
-const f=$('offerte'),ok=$('ok'),btn=f.querySelector('button[type=submit]');
-const fo=$('foto'),fl=document.createElement('p');fl.className='small';fo.after(fl);fo.addEventListener('change',()=>{const n=fo.files.length;fl.textContent=n?n+(n==1?' foto':' foto\'s')+' gekozen':''});
-f.addEventListener('submit',e=>{
- const no=t=>{e.preventDefault();ok.style.display='block';ok.textContent=t};
- if(!f.Naam.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim()))return no('Vul je naam en een geldig e-mailadres in.');
- const big=l=>l.reduce((a,x)=>a+x.size,0)>10485760,tooBig='Je foto\'s zijn samen te groot (max. 10 MB). Kies minder of kleinere foto\'s.';
- if(!window.DataTransfer&&big([...f.attachment.files]))return no(tooBig);
+const f=$('offerte'),ok=$('ok'),btn=f.querySelector('button[type=submit]'),inp=$('foto'),th=$('thumbs');
+const shrink=x=>new Promise(res=>{if(!/^image\/(jpeg|png|webp|heic|heif)/.test(x.type)||x.size<250e3)return res(x);const u=URL.createObjectURL(x),im=new Image();
+ im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.72)};
+ im.onerror=()=>{URL.revokeObjectURL(u);res(x)};im.src=u});
+let list=[];
+const draw=()=>{th.innerHTML='';list.forEach((x,i)=>{const d=document.createElement('div'),im=document.createElement('img'),b=document.createElement('button');
+  im.src=URL.createObjectURL(x);im.alt='';b.type='button';b.textContent='×';b.setAttribute('aria-label','Foto '+(i+1)+' verwijderen');
+  b.onclick=()=>{list.splice(i,1);draw()};d.append(im,b);th.append(d)});
+ if(list.length){const n=document.createElement('small');n.textContent=list.length+(list.length>1?' foto\'s':' foto')+' gekozen (max. 10). Tik nogmaals op het veld om er meer toe te voegen.';th.append(n)}};
+inp.addEventListener('change',()=>{list=list.concat([...inp.files]).slice(0,10);inp.value='';draw()});
+f.addEventListener('submit',async e=>{
+ e.preventDefault();ok.style.display='block';
+ if(!f.Naam.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){ok.textContent='Vul je naam en een geldig e-mailadres in.';return}
  $('interesse').value=[...f.querySelectorAll('#want input:checked')].map(x=>x.value).join(', ');
- ok.style.display='block';ok.textContent='Bezig met versturen...';btn.disabled=true;
- const fs=[...f.attachment.files];
- if(!fs.length||!window.DataTransfer)return;
- e.preventDefault();
- const shrink=x=>new Promise(res=>{if(!x.type.startsWith('image/')||x.size<250000)return res(x);const u=URL.createObjectURL(x),im=new Image();
-  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-   c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.72)};
-  im.onerror=()=>res(x);im.src=u});
- Promise.all(fs.map(shrink)).then(out=>{
-  if(big(out)){ok.textContent=tooBig;btn.disabled=false;return}
-  f.querySelectorAll('.xf').forEach(x=>x.remove());
-  out.forEach((x,i)=>{const dt=new DataTransfer();dt.items.add(x);const inp=document.createElement('input');inp.type='file';inp.name='Foto '+(i+1);inp.className='xf';inp.hidden=true;inp.files=dt.files;f.appendChild(inp)});
-  const keep=f.attachment;keep.removeAttribute('name');HTMLFormElement.prototype.submit.call(f);setTimeout(()=>keep.name='attachment',0)
- }).catch(()=>HTMLFormElement.prototype.submit.call(f));
+ btn.disabled=true;ok.textContent='Bezig met versturen...';
+ const files=await Promise.all(list.map(shrink));
+ if(files.reduce((n,x)=>n+x.size,0)>9.5e6){btn.disabled=false;ok.textContent='Je foto\'s zijn samen te groot. Stuur er minder mee.';return}
+ f.querySelectorAll('.sendfile').forEach(x=>x.remove());
+ try{files.forEach((x,i)=>{const dt=new DataTransfer();dt.items.add(x);const h=document.createElement('input');h.type='file';h.name='Foto '+(i+1);h.className='sendfile';h.hidden=true;h.files=dt.files;f.append(h)})}catch(_){}
+ f.submit();
 });
 addEventListener('pageshow',()=>{btn.disabled=false;ok.style.display='none'});
 }

@@ -333,9 +333,9 @@ f.addEventListener('submit',e=>{
  const fs=[...f.attachment.files];
  if(!fs.length||!window.DataTransfer)return;
  e.preventDefault();
- const shrink=x=>new Promise(res=>{if(!x.type.startsWith('image/')||x.size<400000)return res(x);const u=URL.createObjectURL(x),im=new Image();
-  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
-   c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.8)};
+ const shrink=x=>new Promise(res=>{if(!x.type.startsWith('image/')||x.size<250000)return res(x);const u=URL.createObjectURL(x),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   c.toBlob(bl=>res(bl&&bl.size<x.size?new File([bl],x.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):x),'image/jpeg',.72)};
   im.onerror=()=>res(x);im.src=u});
  Promise.all(fs.map(shrink)).then(out=>{
   if(big(out)){ok.textContent=tooBig;btn.disabled=false;return}

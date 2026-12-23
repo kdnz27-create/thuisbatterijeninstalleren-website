@@ -123,16 +123,11 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 .legal{border-top:1px solid #30353a;margin-top:34px;padding-top:16px;font-size:14px;color:#9aa2ac;display:flex!important;flex-wrap:wrap;gap:8px 22px}
 /* Eigen stijl van deze site */
 @font-face{font-family:Nunito;font-weight:200 1000;font-display:swap;src:url(fonts/nunito.woff2) format("woff2")}
-:root{--warm:light-dark(#fff4d6,#26231a);--line:light-dark(#eadfc0,#3d3a2f);--dark:#17402f;--dark2:#215440;--hi:#ffd45e}
-body,input,textarea{font-family:Nunito,system-ui,sans-serif}body{font-size:17.5px}
+:root{--warm:light-dark(#fff6dd,#26231a);--line:light-dark(#e9e0c6,#3d3a2f);--dark:#17402f;--dark2:#215440}
+body,input,textarea{font-family:Nunito,system-ui,sans-serif}body{font-size:17px}
 h1,h2,h3,summary,.step b,.cd b{font-family:Nunito,system-ui,sans-serif;font-weight:800;letter-spacing:-.015em}
 h1{font-size:clamp(35px,4.8vw,56px);line-height:1.08}h2{font-size:clamp(29px,3.4vw,41px);line-height:1.12}h3{font-size:20px}summary{font-size:19px}
-.btn{border-radius:16px;font-weight:800;min-height:50px}.card,.step{border-radius:22px}.step{border-top:0}form{border-radius:26px}input,textarea,#ok,.chips label{border-radius:14px}.pills li{border-radius:12px}
-.card .ic{border-radius:50%;background:#ffd45e;color:#17402f;width:50px;height:50px}
-.pnl{background:light-dark(#fff,#202426);color:var(--ink);border:0;border-radius:26px;box-shadow:0 16px 36px rgba(140,100,0,.16)}.pnl h3{color:var(--ink)}
-.pt{color:light-dark(#8a5a00,#f0c35a)}.pt span{background:#f0b429}.cd div{background:#ffd45e;border-radius:16px}.cd b,.cd small{color:#17402f}
-.vs i{background:light-dark(#eee9da,#2e3431)}.vs i b{background:#2f9258}.vs small,.src{color:var(--mute)}.day{border-radius:16px}
-.legal{border-color:#2f6650}
+.pnl{border-color:#2f6650}.vs i{background:#2f6650}.cd small,.vs small,.src{color:#bcd3c6}.step{border-top-color:#3a7059}.legal{border-color:#2f6650}
 .wm{font-family:"Barlow Semi Condensed",Arial,sans-serif}
 </style>
 </head>
@@ -150,7 +145,7 @@ h1{font-size:clamp(35px,4.8vw,56px);line-height:1.08}h2{font-size:clamp(29px,3.4
    <a href="#werkwijze">Werkwijze</a>
    <a href="#vragen">Vragen</a>
   </nav>
-  <a class="btn" href="#contact">Gratis advies</a>
+  <a class="btn" href="#contact">Offerte aanvragen</a>
  </div>
 </header>
 
@@ -163,7 +158,7 @@ h1{font-size:clamp(35px,4.8vw,56px);line-height:1.08}h2{font-size:clamp(29px,3.4
    <p class="lead" style="color:var(--ink);font-size:19px;font-weight:500">Vanaf 2027 levert stroom terugleveren veel minder op. Met een thuisbatterij sla je je zonnestroom overdag op en gebruik je hem 's avonds zelf.</p>
    <p class="lead">Wij adviseren, leveren en installeren je thuisbatterij, afgestemd op je zonnepanelen, je omvormer en je meterkast. Je krijgt vooraf een vaste prijs.</p>
    <div class="cta">
-    <a class="btn" href="#contact">Vraag gratis advies aan</a>
+    <a class="btn" href="#contact">Offerte aanvragen</a>
     <a class="btn alt" href="#waarom">Waarom nu?</a>
    </div>
    <ul class="ticks"><li>Vaste prijs vooraf</li><li>Merkonafhankelijk advies</li><li>NEN 3140 VP-gecertificeerd</li><li>Opleverdossier bij elke installatie</li></ul>
@@ -173,19 +168,19 @@ h1{font-size:clamp(35px,4.8vw,56px);line-height:1.08}h2{font-size:clamp(29px,3.4
    <h3>Nog even en salderen is voorbij</h3>
    <div class="cd" id="cd" aria-live="off"><div><b id="cd-d">–</b><small>dagen</small></div><div><b id="cd-u">–</b><small>uur</small></div><div><b id="cd-m">–</b><small>minuten</small></div></div>
    <svg class="day" viewBox="0 0 480 130" role="img" aria-label="Overdag laadt de thuisbatterij op met zonnestroom, 's avonds gebruik je die stroom zelf.">
-    <rect width="480" height="130" fill="#eaf5ec"/>
-    <path d="M20 110C90 110 110 30 170 30S250 110 320 110" fill="#ffe39a" stroke="#f0c35a" stroke-width="2"/>
-    <rect x="330" y="60" width="130" height="50" rx="4" fill="#bfe3c9" stroke="#2f9258" stroke-width="2"/>
-    <line x1="20" y1="110" x2="460" y2="110" stroke="#9db3a5" stroke-width="1.5"/>
+    <rect width="480" height="130" fill="#215440"/>
+    <path d="M20 110C90 110 110 30 170 30S250 110 320 110" fill="rgba(240,195,90,.18)" stroke="#f0c35a" stroke-width="2"/>
+    <rect x="330" y="60" width="130" height="50" rx="4" fill="rgba(127,211,160,.18)" stroke="#7fd3a0" stroke-width="2"/>
+    <line x1="20" y1="110" x2="460" y2="110" stroke="#6d9a86" stroke-width="1.5"/>
     <g font-family="Nunito,sans-serif" font-size="13">
-     <text x="170" y="22" fill="#8a5a00" text-anchor="middle" font-weight="600">Overdag: batterij laadt op</text>
-     <text x="395" y="34" fill="#1b6e42" text-anchor="middle" font-weight="600">'s Avonds:</text><text x="395" y="51" fill="#1b6e42" text-anchor="middle" font-weight="600">zelf gebruiken</text>
-     <text x="20" y="126" fill="#55635b">06:00</text><text x="170" y="126" fill="#55635b" text-anchor="middle">13:00</text><text x="460" y="126" fill="#55635b" text-anchor="end">23:00</text>
+     <text x="170" y="22" fill="#f0c35a" text-anchor="middle" font-weight="600">Overdag: batterij laadt op</text>
+     <text x="395" y="34" fill="#7fd3a0" text-anchor="middle" font-weight="600">'s Avonds:</text><text x="395" y="51" fill="#7fd3a0" text-anchor="middle" font-weight="600">zelf gebruiken</text>
+     <text x="20" y="126" fill="#bcd3c6">06:00</text><text x="170" y="126" fill="#bcd3c6" text-anchor="middle">13:00</text><text x="460" y="126" fill="#bcd3c6" text-anchor="end">23:00</text>
     </g>
    </svg>
    <div class="vs">
     <div><span>Zonnestroom zelf gebruiken</span><i><b style="width:100%"></b></i><small>Je bespaart het volle stroomtarief, inclusief belasting</small></div>
-    <div><span>Terugleveren aan het net</span><i><b style="width:28%;background:#5b6360"></b></i><small>Minimaal 50% van het kale tarief, min terugleverkosten</small></div>
+    <div><span>Terugleveren aan het net</span><i><b style="width:28%;background:#8fb3a1"></b></i><small>Minimaal 50% van het kale tarief, min terugleverkosten</small></div>
    </div>
    <p class="src">Illustratief. Regels volgens Rijksoverheid, december 2026.</p>
   </div>
